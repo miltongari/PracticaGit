@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDITANDO 
+Cuestionario de Git: Conceptos Fundamentales</title>
+    <style>
+        /* Variables de color profesionales */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #2d3748;
+            --primary-color: #1a365d;
+            --accent-color: #2b6cb0;
+            --code-bg: #edf2f7;
+            --card-bg: #ffffff;
+            --border-color: #cbd5e0;
+            --warning-border: #e53e3e;
+            --tip-border: #319795;
+            --success-border: #38a169;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 32px;
+            border-bottom: 4px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .intro {
+            font-size: 16px;
+            color: #4a5568;
+            margin-bottom: 40px;
+        }
+
+        .question-block {
+            margin-bottom: 40px;
+        }
+
+        .question-title {
+            color: var(--accent-color);
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .question-title span {
+            margin-right: 10px;
+        }
+
+        .answer-box {
+            background-color: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        /* Variantes de bordes de respuesta estilo Callout */
+        .border-blue { border-left: 5px solid var(--accent-color); }
+        .border-gray { border-left: 5px solid #4a5568; }
+        .border-green { border-left: 5px solid var(--success-border); }
+        .border-teal { border-left: 5px solid var(--tip-border); }
+        .border-red { border-left: 5px solid var(--warning-border); }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+            margin-bottom: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            color: #1a202c;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            padding: 3px 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 4px;
+            color: #c53030;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 14px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 6px;
+            margin-top: 8px;
+            overflow-x: auto;
+            color: #2d3748;
+            border: 1px solid var(--border-color);
+        }
+
+        .tip-note {
+            font-size: 14px;
+            color: #718096;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📝 Cuestionario de Git: Conceptos Fundamentales</h1>
+    
+    <p class="intro">
+        Este documento recopila las respuestas clave sobre el funcionamiento de Git y el control de versiones, optimizado con una interfaz limpia, legible y profesional.
+    </p>
+
+    <div class="question-block">
+        <h2 class="question-title"><span>❓</span> 1. ¿Cuál es la diferencia principal entre un sistema de control de versiones distribuido como Git y uno centralizado como SVN?</h2>
+        <div class="answer-box border-blue">
+            <p><strong>En un sistema centralizado (SVN):</strong> Existe un único servidor que contiene todo el historial de cambios y los usuarios solo descargan una copia de la última versión de trabajo. Si el servidor central falla o se cae, nadie puede guardar cambios, colaborar ni consultar el historial.</p>
+            <p><strong>En un sistema distribuido (Git):</strong> Cada desarrollador tiene una copia completa y local de todo el repositorio en su máquina, incluyendo el historial entero de commits. Esto permite trabajar, realizar modificaciones y revisar cambios de forma local, rápida y sin depender de una conexión a internet.</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <h2 class="question-title"><span>❓</span> 2. ¿Qué comando usarías para ver qué archivos están preparados, sin preparar y sin seguimiento?</h2>
+        <div class="answer-box border-gray">
+            <p>El comando esencial para inspeccionar el estado actual del directorio de trabajo y del área de preparación (<em>staging area</em>) es:</p>
+            <pre>git status</pre>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <h2 class="question-title"><span>❓</span> 3. ¿Qué comando debes ejecutar después de instalar Git para configurar tu nombre de usuario?</h2>
+        <div class="answer-box border-teal">
+            <p>Para establecer tu identidad global dentro de las confirmaciones del sistema, debes ejecutar:</p>
+            <pre>git config --global user.name "Tu Nombre"</pre>
+            <p class="tip-note">💡 <strong>Nota extra:</strong> También es indispensable configurar tu correo electrónico ejecutando: <code>git config --global user.email "tu@email.com"</code></p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <h2 class="question-title"><span>❓</span> 4. ¿Cuáles son las dos formas principales de crear un repositorio Git?</h2>
+        <div class="answer-box border-green">
+            <ol>
+                <li>
+                    <strong>Inicializarlo desde cero:</strong> Convierte un directorio local existente en un repositorio de Git mediante el comando:
+                    <pre>git init</pre>
+                </li>
+                <li>
+                    <strong>Clonar un repositorio existente:</strong> Descarga una copia exacta y completa de un proyecto que ya se encuentra alojado en un servidor remoto (como GitHub o GitLab) utilizando:
+                    <pre>git clone &lt;url-del-repositorio&gt;</pre>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <h2 class="question-title"><span>❓</span> 5. ¿Qué archivo oculto contiene toda la información de Git cuando inicializas un repositorio?</h2>
+        <div class="answer-box border-red">
+            <p>Se trata de la carpeta o directorio oculto llamado:</p>
+            <pre style="display: inline-block; padding: 10px 20px; color: #c53030;">.git/</pre>
+            <p style="margin-top: 12px;">Esta carpeta se crea automáticamente en la raíz de tu proyecto y actúa como el "cerebro" del control de versiones, guardando todas las bases de datos de objetos, configuraciones locales e historiales de commits.</p>
+            <p class="tip-note" style="color: #e53e3e; font-weight: 600;">🛑 ¡Nunca la elimines a menos que quieras quitar por completo el control de versiones de ese directorio!</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

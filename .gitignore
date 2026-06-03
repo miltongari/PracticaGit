@@ -1,0 +1,4 @@
+# Archivos temporales
+*.tmp
+*.log
+.DS_Store
